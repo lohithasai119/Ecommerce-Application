@@ -3,103 +3,63 @@
 {% block title %}Products | ShopZone{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-white">
+<section class="catalog-section">
     <div class="container">
-        <h1 class="fw-bold mb-4">Products</h1>
+        <div class="catalog-heading">
+            <div><span>Our collection</span><h1>Find your next favourite</h1></div>
+            <p>{{ products|length if not catalog_unavailable else 0 }} products available</p>
+        </div>
 
         {% if catalog_unavailable %}
-            <p role="alert">Products are temporarily unavailable.</p>
+            <div class="catalog-empty" role="alert"><i class="bi bi-cloud-slash"></i><h2>Catalog unavailable</h2><p>Please try again in a moment.</p></div>
         {% else %}
-        <form method="get" action="{{ url_for('products') }}"
-            class="row g-2 mb-4 align-items-end">
-
-            <div class="col-md-5">
-                <label for="q" class="form-label">Search products</label>
-                <input id="q" name="q" type="search"
-                    class="form-control"
-                    value="{{ search }}"
-                    placeholder="Enter a product name">
-            </div>
-
-            <div class="col-md-3">
-                <label for="category" class="form-label">Category</label>
-                <select id="category" name="category" class="form-select">
+            <form method="get" action="{{ url_for('products') }}" class="catalog-toolbar" id="categories">
+                <div class="catalog-search">
+                    <i class="bi bi-search"></i>
+                    <input id="q" name="q" type="search" value="{{ search }}" placeholder="Search products">
+                </div>
+                <select id="category" name="category" aria-label="Category">
                     <option value="">All categories</option>
-
                     {% for category in categories %}
-                        <option value="{{ category }}"
-                            {% if category == selected_category %}selected{% endif %}>
-                            {{ category }}
-                        </option>
+                        <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
                     {% endfor %}
                 </select>
-            </div>
-
-            <div class="col-auto">
-                <button type="submit" class="btn btn-dark">Search</button>
-
+                <button type="submit" class="btn">Apply</button>
                 {% if search or selected_category %}
-                    <a href="{{ url_for('products') }}" class="btn btn-outline-dark">
-                        Clear
-                    </a>
+                    <a href="{{ url_for('products') }}" class="catalog-clear" aria-label="Clear filters"><i class="bi bi-x-lg"></i></a>
                 {% endif %}
-            </div>
-        </form>
+            </form>
 
             <div class="row g-4">
                 {% for product in products %}
                     <div class="col-6 col-lg-3">
-                        <div class="card border-0 shadow-sm h-100">
-                            {% if product.image_path %}
-                                <img class="card-img-top bg-light p-2"
-                                     src="{{ url_for('static', filename=product.image_path) }}"
-                                     alt="{{ product.name }}"
-                                     loading="lazy"
-                                     style="height: 200px; object-fit: contain;">
-                            {% else %}
-                                <div class="bg-light d-flex align-items-center justify-content-center"
-                                     style="height: 200px;">
-                                    <i class="bi bi-box-seam text-secondary"
-                                       style="font-size: 80px;"
-                                       aria-hidden="true"></i>
-                                </div>
-                            {% endif %}
-
-                            <div class="card-body d-flex flex-column">
-                                <h2 class="h5 card-title">{{ product.name }}</h2>
-
-                                {% if product.category %}
-                                    <p class="small text-muted mb-2">{{ product.category }}</p>
-                                {% endif %}
-
-                                {% if product.price is not none %}
-                                    <p class="fw-bold mb-2">₹{{ "%.2f"|format(product.price) }}</p>
-                                {% endif %}
-
-                                {% if product.quantity > 0 %}
-                                    <p class="text-success mb-3">
-                                        In stock · {{ product.quantity }} available
-                                    </p>
+                        <article class="product-card">
+                            <a class="product-image" href="{{ url_for('product_details', product_id=product.id) }}">
+                                {% if product.image_path %}
+                                    <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" loading="lazy">
                                 {% else %}
-                                    <p class="text-muted mb-3">Out of stock</p>
+                                    <i class="bi bi-box-seam"></i>
                                 {% endif %}
-
-                                <a class="btn btn-outline-dark btn-sm mt-auto"
-                                   href="{{ url_for('product_details', product_id=product.id) }}">
-                                    View Product
-                                </a>
+                                {% if product.quantity > 0 %}<span class="stock-pill">In stock</span>{% endif %}
+                            </a>
+                            <div class="product-card-body">
+                                <span class="product-category">{{ product.category or 'Collection' }}</span>
+                                <h2><a href="{{ url_for('product_details', product_id=product.id) }}">{{ product.name }}</a></h2>
+                                <div class="product-card-footer">
+                                    {% if product.price is not none %}<strong>₹{{ "%.2f"|format(product.price) }}</strong>{% endif %}
+                                    <a href="{{ url_for('product_details', product_id=product.id) }}" aria-label="View {{ product.name }}"><i class="bi bi-arrow-right"></i></a>
+                                </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
                 {% else %}
                     <div class="col-12">
-                        <p class="text-muted">
-                            {% if search or selected_category %}
-                                No products match your search and filters.
-                            {% else %}
-                                No products are available yet.
-                            {% endif %}
-                        </p>
+                        <div class="catalog-empty">
+                            <i class="bi bi-search"></i>
+                            <h2>No products found</h2>
+                            <p>Try another search or clear your filters.</p>
+                            {% if search or selected_category %}<a href="{{ url_for('products') }}" class="btn hero-primary">Clear filters</a>{% endif %}
+                        </div>
                     </div>
                 {% endfor %}
             </div>

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Cart | ShopZone{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h1 class="fw-bold mb-4">Your Cart</h1>
+
+    {% if items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Unit price</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Subtotal</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            {% if item.available %}
+                                <td>₹{{ "%.2f"|format(item.price) }}</td>
+                            {% else %}
+                                <td class="text-danger">Unavailable</td>
+                            {% endif %}
+                            <td>
+                                {{ item.quantity }}
+                            </td>
+                            <td>
+                                {% if item.available %}
+                                    ₹{{ "%.2f"|format(item.subtotal) }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="post"
+                                      action="{{ url_for('update_cart', product_id=item.id) }}"
+                                      class="d-flex flex-wrap align-items-center gap-2">
+                                    <input type="hidden" name="cart_token"
+                                           value="{{ cart_token }}">
+
+                                    <button type="submit" name="action" value="decrease"
+                                            class="btn btn-outline-dark btn-sm"
+                                            aria-label="Decrease quantity of {{ item.name }}">
+                                        −
+                                    </button>
+
+                                    <button type="submit" name="action" value="increase"
+                                            class="btn btn-outline-dark btn-sm"
+                                            aria-label="Increase quantity of {{ item.name }}"
+                                            {% if not item.can_increase %}disabled{% endif %}>
+                                        +
+                                    </button>
+
+                                    <button type="submit" name="action" value="remove"
+                                            class="btn btn-outline-danger btn-sm"
+                                            aria-label="Remove {{ item.name }}">
+                                        Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="fw-bold text-end">
+            Total for available items · ₹{{ "%.2f"|format(total) }}
+        </p>
+         <form method="post" action="{{ url_for('place_order') }}" class="text-end">
+    <input type="hidden" name="cart_token" value="{{ cart_token }}">
+
+    <button type="submit" class="btn btn-primary"
+            {% if items | rejectattr('available') | list %}disabled{% endif %}>
+        Place Order
+    </button>
+</form>
+    {% else %}
+        <p class="text-muted">Your cart is empty.</p>
+    {% endif %}
+
+    <a href="{{ url_for('products') }}" class="btn btn-outline-dark">
+        Continue Shopping
+    </a>
+</section>
+{% endblock %}

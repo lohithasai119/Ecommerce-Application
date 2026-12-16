@@ -3,49 +3,70 @@
 {% block title %}{{ product.name }} | ShopZone{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-white">
+<section class="catalog-section product-detail-section">
     <div class="container">
-        <a class="btn btn-outline-dark mb-4" href="{{ url_for('products') }}">
-            Back to Products
+        <a class="detail-back" href="{{ url_for('products') }}">
+            <i class="bi bi-arrow-left"></i> Back to products
         </a>
 
-        <div class="row g-4 align-items-start">
-            <div class="col-md-5">
+        <div class="detail-card">
+            <div class="detail-gallery">
                 {% if product.image_path %}
-                    <img class="img-fluid rounded bg-light w-100 p-3"
-                         src="{{ url_for('static', filename=product.image_path) }}"
+                    <img src="{{ url_for('static', filename=product.image_path) }}"
                          alt="{{ product.name }}"
-                         style="height: 320px; object-fit: contain;">
+                         class="detail-image">
                 {% else %}
-                    <div class="bg-light rounded d-flex align-items-center justify-content-center"
-                         style="height: 320px;">
-                        <i class="bi bi-box-seam text-secondary"
-                           style="font-size: 80px;"
-                           aria-hidden="true"></i>
-                    </div>
+                    <i class="bi bi-box-seam detail-placeholder" aria-hidden="true"></i>
                 {% endif %}
             </div>
 
-            <div class="col-md-7">
-                <h1 class="fw-bold mb-2">{{ product.name }}</h1>
-
-                {% if product.category %}
-                    <p class="text-muted">{{ product.category }}</p>
-                {% endif %}
+            <div class="detail-info">
+                <span class="detail-category">{{ product.category or 'Collection' }}</span>
+                <h1>{{ product.name }}</h1>
 
                 {% if product.price is not none %}
-                    <p class="h4 fw-bold mb-3">₹{{ "%.2f"|format(product.price) }}</p>
+                    <p class="detail-price">₹{{ "%.2f"|format(product.price) }}</p>
+                {% endif %}
+                
+                {% if product.quantity > 0 %}
+                    <p class="detail-stock"><i class="bi bi-check-circle-fill"></i> In stock · {{ product.quantity }} available</p>
+                {% else %}
+                    <p class="detail-stock out">Out of stock</p>
                 {% endif %}
 
-                {% if product.quantity > 0 %}
-                    <p class="text-success">In stock · {{ product.quantity }} available</p>
+                {% if cart_quantity > 0 %}
+                    <p class="detail-cart-count">In your cart · {{ cart_quantity }}</p>
+                {% endif %}
+
+                {% if product.quantity > 0 and product.price is not none %}
+                    {% if session.get("id") %}
+                        {% if remaining_to_add > 0 %}
+                            <form method="post"
+                                  action="{{ url_for('add_to_cart', product_id=product.id) }}"
+                                  class="detail-add">
+                                <input type="hidden" name="cart_token" value="{{ cart_token }}">
+                                <button type="submit" class="btn hero-primary">Add to cart <i class="bi bi-bag-plus"></i></button>
+                            </form>
+                        {% else %}
+                            <p class="text-muted mb-2">You've reached the current stock limit.</p>
+                            <a href="{{ url_for('view_cart') }}" class="btn hero-secondary">
+                                View cart
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn hero-primary">
+                            Log in to add to cart
+                        </a>
+                    {% endif %}
                 {% else %}
                     <p class="text-muted">Out of stock</p>
                 {% endif %}
 
                 {% if product.description %}
-                    <h2 class="h5 mt-4">Product Description</h2>
-                    <p>{{ product.description }}</p>
+                    <div class="detail-description">
+                        <h2>Product details</h2>
+                        <p>{{ product.description }}</p>
+                    </div>
                 {% endif %}
             </div>
         </div>

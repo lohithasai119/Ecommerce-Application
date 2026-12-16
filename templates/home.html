@@ -1,206 +1,126 @@
-
 {% extends "base.html" %}
 
 {% block title %}Home | ShopZone{% endblock %}
 
 {% block content %}
-
-<!-- Hero Section -->
-<section class="bg-dark text-white">
-    <div class="container py-5">
-        <div class="row align-items-center min-vh-75">
-
-            <div class="col-lg-6 py-5">
-
-                <span class="badge bg-primary mb-3 px-3 py-2">
-                    NEW COLLECTION
-                </span>
-
-                <h1 class="display-3 fw-bold">
-                    Discover Products
-                    You'll Love
-                </h1>
-
-                <p class="lead text-secondary mt-3">
-                    Explore our latest collection of quality products
-                    at amazing prices.
-                </p>
-
-                <div class="mt-4">
-                    <a href="{{ url_for('products') }}" class="btn btn-primary btn-lg px-4 me-2">
-                        Shop Now
-                        <i class="bi bi-arrow-right"></i>
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="hero-kicker"><i class="bi bi-stars"></i> Fresh arrivals 2026</span>
+                <h1>Discover products you'll love.</h1>
+                <p class="hero-copy">Thoughtful essentials, everyday upgrades and great finds curated in one beautiful place.</p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('products') }}" class="btn hero-primary">
+                        Shop collection <i class="bi bi-arrow-right"></i>
                     </a>
-
-                    <a href="{{ url_for('products') }}" class="btn btn-outline-light btn-lg px-4">
-                        Explore
-                    </a>
+                    <a href="{{ url_for('products') }}" class="btn hero-secondary">Browse deals</a>
                 </div>
-
-            </div>
-
-            <div class="col-lg-6 text-center">
-                <div class="p-5">
-                    <i class="bi bi-bag-heart text-primary"
-                       style="font-size: 180px;"></i>
+                <div class="hero-trust">
+                    <span><i class="bi bi-shield-check"></i> Secure checkout</span>
+                    <span><i class="bi bi-truck"></i> Fast delivery</span>
                 </div>
             </div>
-
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="hero-orb"></div>
+                    <i class="bi bi-headphones hero-product-icon"></i>
+                    <div class="floating-card floating-card-top">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                        <div><small>Today only</small><strong>Up to 30% off</strong></div>
+                    </div>
+                    <div class="floating-card floating-card-bottom">
+                        <div class="mini-avatars"><span>A</span><span>K</span><span>R</span></div>
+                        <div><strong>4.9 <i class="bi bi-star-fill"></i></strong><small>Happy shoppers</small></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-
-<!-- Categories -->
-<section class="py-5">
+<section class="category-section">
     <div class="container">
-
-        <div class="text-center mb-5">
-            <span class="text-primary fw-semibold">EXPLORE</span>
-            <h2 class="fw-bold mt-2">Shop By Category</h2>
-            <p class="text-muted">
-                Find everything you need in one place.
-            </p>
+        <div class="section-heading">
+            <div><span>Explore</span><h2>Shop by category</h2></div>
+            <a href="{{ url_for('products') }}">View all <i class="bi bi-arrow-right"></i></a>
         </div>
-
-        <div class="row g-4">
-
-            <div class="col-6 col-md-3">
-                <div class="card border-0 shadow-sm text-center p-4 h-100">
-                    <i class="bi bi-phone text-primary display-4"></i>
-                    <h5 class="mt-3">Electronics</h5>
-                    <p class="text-muted mb-0">120+ Products</p>
-                </div>
-            </div>
-
-            <div class="col-6 col-md-3">
-                <div class="card border-0 shadow-sm text-center p-4 h-100">
-                    <i class="bi bi-person-standing-dress text-danger display-4"></i>
-                    <h5 class="mt-3">Fashion</h5>
-                    <p class="text-muted mb-0">250+ Products</p>
-                </div>
-            </div>
-
-            <div class="col-6 col-md-3">
-                <div class="card border-0 shadow-sm text-center p-4 h-100">
-                    <i class="bi bi-house text-success display-4"></i>
-                    <h5 class="mt-3">Home</h5>
-                    <p class="text-muted mb-0">180+ Products</p>
-                </div>
-            </div>
-
-            <div class="col-6 col-md-3">
-                <div class="card border-0 shadow-sm text-center p-4 h-100">
-                    <i class="bi bi-watch text-warning display-4"></i>
-                    <h5 class="mt-3">Accessories</h5>
-                    <p class="text-muted mb-0">90+ Products</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- Featured Products -->
-<section class="py-5 bg-white">
-    <div class="container">
-
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <span class="text-primary fw-semibold">OUR PRODUCTS</span>
-                <h2 class="fw-bold mt-2">Featured Products</h2>
-            </div>
-
-            <a href="{{ url_for('products') }}" class="btn btn-outline-dark">
-                View All
-            </a>
-        </div>
-
-        <div class="row g-4">
-
-            {% for i in "1234" %}
-
-            <div class="col-6 col-lg-3">
-                <div class="card border-0 shadow-sm h-100">
-
-                    <div class="bg-light text-center py-5">
-                        <i class="bi bi-box-seam text-secondary"
-                           style="font-size: 80px;"></i>
-                    </div>
-
-                    <div class="card-body">
-
-                        <small class="text-muted">
-                            Category
-                        </small>
-
-                        <h5 class="card-title mt-2">
-                            Premium Product {{ i }}
-                        </h5>
-
-                        <div class="d-flex justify-content-between
-                                    align-items-center">
-
-                            <span class="fw-bold fs-5">
-                                ₹999
-                            </span>
-
-                            <button class="btn btn-dark btn-sm">
-                                <i class="bi bi-cart-plus"></i>
-                            </button>
-
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
+        <div class="category-grid">
+            {% set category_icons = {'Electronics': 'phone', 'Fashion': 'person-standing-dress', 'Home': 'house', 'Accessories': 'watch', 'Groceries': 'basket', 'Office': 'laptop'} %}
+            {% for category in categories[:6] %}
+                <a class="category-card {% if category == selected_category %}active{% endif %}"
+                   href="{{ url_for('home', category=category) }}#featured">
+                    <span class="category-icon"><i class="bi bi-{{ category_icons.get(category, 'grid') }}"></i></span>
+                    <strong>{{ category }}</strong>
+                    <small>Explore collection <i class="bi bi-arrow-right"></i></small>
+                </a>
+            {% else %}
+                {% for name, icon in [('Electronics','phone'), ('Fashion','person-standing-dress'), ('Home','house'), ('Accessories','watch')] %}
+                    <a class="category-card" href="{{ url_for('home') }}#featured">
+                        <span class="category-icon"><i class="bi bi-{{ icon }}"></i></span>
+                        <strong>{{ name }}</strong>
+                        <small>Explore collection <i class="bi bi-arrow-right"></i></small>
+                    </a>
+                {% endfor %}
             {% endfor %}
-
         </div>
     </div>
 </section>
 
-
-<!-- Features -->
-<section class="py-5">
+<section class="featured-section" id="featured">
     <div class="container">
-
-        <div class="row g-4 text-center">
-
-            <div class="col-md-4">
-                <div class="p-4">
-                    <i class="bi bi-truck text-primary display-5"></i>
-                    <h5 class="fw-bold mt-3">Fast Delivery</h5>
-                    <p class="text-muted">
-                        Fast and reliable delivery to your doorstep.
-                    </p>
-                </div>
+        <div class="section-heading">
+            <div>
+                <span>{% if selected_category %}Shop by category{% else %}Handpicked for you{% endif %}</span>
+                <h2>{% if selected_category %}Featured {{ selected_category }}{% else %}Featured products{% endif %}</h2>
             </div>
-
-            <div class="col-md-4">
-                <div class="p-4">
-                    <i class="bi bi-shield-check text-success display-5"></i>
-                    <h5 class="fw-bold mt-3">Secure Payment</h5>
-                    <p class="text-muted">
-                        Your payments are safe and secure.
-                    </p>
+            <a href="{{ url_for('products', category=selected_category) }}">View all <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products %}
+                <div class="col-6 col-lg-3">
+                    <article class="product-card">
+                        <a class="product-image" href="{{ url_for('product_details', product_id=product.id) }}">
+                            {% if product.image_path %}
+                                <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" loading="lazy">
+                            {% else %}
+                                <i class="bi bi-box-seam"></i>
+                            {% endif %}
+                            {% if product.quantity > 0 %}<span class="stock-pill">In stock</span>{% endif %}
+                        </a>
+                        <div class="product-card-body">
+                            <span class="product-category">{{ product.category or 'Collection' }}</span>
+                            <h3><a href="{{ url_for('product_details', product_id=product.id) }}">{{ product.name }}</a></h3>
+                            <div class="product-card-footer">
+                                {% if product.price is not none %}
+                                    <strong>₹{{ "%.2f"|format(product.price) }}</strong>
+                                {% endif %}
+                                <a href="{{ url_for('product_details', product_id=product.id) }}" aria-label="View {{ product.name }}"><i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="p-4">
-                    <i class="bi bi-arrow-repeat text-warning display-5"></i>
-                    <h5 class="fw-bold mt-3">Easy Returns</h5>
-                    <p class="text-muted">
-                        Simple and hassle-free return process.
-                    </p>
-                </div>
-            </div>
-
+            {% else %}
+                <div class="col-12"><p class="text-muted">
+                    {% if selected_category %}
+                        No featured products are available in {{ selected_category }} yet.
+                        <a href="{{ url_for('products', category=selected_category) }}">Browse the full category</a>
+                    {% else %}
+                        New products will appear here soon.
+                    {% endif %}
+                </p></div>
+            {% endfor %}
         </div>
     </div>
 </section>
 
+<section class="benefits-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4"><div class="benefit-card"><i class="bi bi-truck"></i><div><strong>Fast delivery</strong><p>Reliable doorstep service</p></div></div></div>
+            <div class="col-md-4"><div class="benefit-card"><i class="bi bi-shield-check"></i><div><strong>Secure payment</strong><p>Protected checkout</p></div></div></div>
+            <div class="col-md-4"><div class="benefit-card"><i class="bi bi-arrow-repeat"></i><div><strong>Easy returns</strong><p>Simple return process</p></div></div></div>
+        </div>
+    </div>
+</section>
 {% endblock %}
