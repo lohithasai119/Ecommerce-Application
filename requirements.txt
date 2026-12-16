@@ -3,3 +3,5 @@ mysql-connector-python
 bcrypt
 python-dotenv
 setuptools 
+requests
+gunicorn 
