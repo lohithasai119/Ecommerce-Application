@@ -239,37 +239,58 @@ def get_customer_order(order_id,user_id):
             )
             return cursor.fetchone()
 
+
+# Get customer orders
 def get_customer_orders(user_id):
     with DatabaseConnection() as connection:
         with connection.cursor(dictionary=True) as cursor:
             cursor.execute(
-                """SELECT o.ORDERID as id,o.STATUS as status,
-                o.created_at as created_at,
-                o.razorpay_payment_id as payment_id,
-                COALESCE(o.payment_amount_paise / 100,
-                SUM(d.subtotal)) as total,
-                count(d.orderid) as item_count
-                from orders as o
-                left join order_details as d on d.orderid
-                =o.orderid where o.userid = %s
-                group by o.orderid,o.status,o.created_at,
-                o.razorpay_payment_id,o.payment_amount_paise
-                order by o.orderid desc""",
-                (user_id,),
+                """
+                SELECT
+                    o.ORDERID AS id,
+                    o.STATUS AS status,
+                    o.CREATED_AT AS created_at,
+                    o.RAZORPAY_PAYMENT_ID AS payment_id,
+                    COALESCE(
+                        o.PAYMENT_AMOUNT_PAISE / 100,
+                        SUM(d.SUBTOTAL)
+                    ) AS total,
+                    COUNT(d.ORDERID) AS item_count
+                FROM ORDERS AS o
+                LEFT JOIN ORDER_DETAILS AS d
+                    ON d.ORDERID = o.ORDERID
+                WHERE o.USERID = %s
+                GROUP BY
+                    o.ORDERID,
+                    o.STATUS,
+                    o.CREATED_AT,
+                    o.RAZORPAY_PAYMENT_ID,
+                    o.PAYMENT_AMOUNT_PAISE
+                ORDER BY o.ORDERID DESC
+                """,
+                (user_id,)
             )
             return cursor.fetchall()
-#Invoice related
-def get_order_invoice_items(order_id,user_id):
+
+def get_order_invoice_items(order_id, user_id):
     with DatabaseConnection() as connection:
         with connection.cursor(dictionary=True) as cursor:
             cursor.execute(
-                """SELECT p.productname as name,d.quantity as 
-                quantity,d.price as price,d.subtotal as subtotal
-                from order_details as d
-                join products as p on p.productid = d.productid
-                join orders as o on o.orderid = d.orderid
-                where o.orderid = %s and o.userid = %s
-                and o.razorpay_payment_id is not null""",
-                (order_id,user_id),
+                """
+                SELECT
+                    p.PRODUCTNAME AS name,
+                    d.QUANTITY AS quantity,
+                    d.PRICE AS price,
+                    d.SUBTOTAL AS subtotal
+                FROM ORDER_DETAILS AS d
+                JOIN PRODUCTS AS p
+                    ON p.PRODUCTID = d.PRODUCTID
+                JOIN ORDERS AS o
+                    ON o.ORDERID = d.ORDERID
+                WHERE o.ORDERID = %s
+                  AND o.USERID = %s
+                  AND o.RAZORPAY_PAYMENT_ID IS NOT NULL
+                """,
+                (order_id, user_id)
             )
             return cursor.fetchall()
