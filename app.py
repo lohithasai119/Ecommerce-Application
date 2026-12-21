@@ -169,6 +169,19 @@ def set_product_image_path(product):
         if character.isalnum()
     )
     product_images = static_root / "images" / "products"
+    image_aliases = {
+        "premiumapple": "APPLE.jpg",
+        "freshbanana": "BANANA.jpg",
+    }
+    aliased_image = image_aliases.get(product_name)
+    if aliased_image:
+        aliased_path = product_images / aliased_image
+        if aliased_path.is_file():
+            product["image_path"] = aliased_path.relative_to(
+                static_root
+            ).as_posix()
+            return
+
     if product_name and product_images.is_dir():
         for image_file in product_images.iterdir():
             image_stem = "".join(

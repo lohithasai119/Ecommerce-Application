@@ -218,7 +218,7 @@ def createTables():
                         "Electronics",
                         12,
                         3499.00,
-                        None,
+                        "noise-cancelling-headphones.svg",
                     ),
                     (
                         "Smart LED Watch",
@@ -226,7 +226,7 @@ def createTables():
                         "Electronics",
                         16,
                         2799.00,
-                        None,
+                        "smart-led-watch.svg",
                     ),
                     (
                         "Everyday Backpack",
@@ -234,7 +234,7 @@ def createTables():
                         "Fashion",
                         20,
                         1899.00,
-                        None,
+                        "everyday-backpack.svg",
                     ),
                     (
                         "Minimal Desk Lamp",
@@ -242,7 +242,7 @@ def createTables():
                         "Home",
                         14,
                         1499.00,
-                        None,
+                        "minimal-desk-lamp.svg",
                     ),
                 ]
                 cursor.executemany(
